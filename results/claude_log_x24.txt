@@ -1,0 +1,2 @@
+[eval_claude] results will be written under group id G25X24C (development only)
+[eval_claude] Claude spend so far: $0.0761 of $0.30 (results\claude_spend_x24.json)

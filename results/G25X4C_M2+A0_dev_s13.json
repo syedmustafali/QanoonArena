@@ -1,0 +1,31 @@
+{
+  "run_id": "G25X4C_M2+A0_dev_s13_20261124-224935",
+  "group_id": "G25X4C",
+  "config": "M2+A0",
+  "memory": "M2",
+  "adapter": "A0",
+  "seed": 13,
+  "split": "dev",
+  "config_hash": "f1c935f7080e",
+  "adapter_hash": "none",
+  "backend": "claude",
+  "prompt_hash": "20043fdea53f",
+  "corpus_hash": "6e449a2a1669",
+  "n_sessions": 100,
+  "wall_clock_s": 508.1,
+  "python": "3.12.10",
+  "summary": {
+    "score": 78.95,
+    "accuracy": 0.79,
+    "citation_f1": 0.8567,
+    "abstain_f1": 0.678,
+    "memory_recall": 0.6,
+    "efficiency": 1.0,
+    "tokens_per_turn": 2047.0,
+    "latency_p50_ms": 1883,
+    "latency_p95_ms": 2479,
+    "ungrounded_rate": 0,
+    "n_turns": 100
+  },
+  "warning": ""
+}

@@ -1,0 +1,5 @@
+[eval_claude] results will be written under group id G25C (development only)
+[eval_claude] Claude spend so far: $0.0876 of $0.50 (results\claude_spend_s13.json)
+[eval_claude] results will be written under group id G25C (development only)
+[eval_claude] Claude spend so far: $0.1631 of $0.50 (results\claude_spend_s13.json)
+done seed 13

@@ -1,0 +1,31 @@
+{
+  "run_id": "G25C_M0+A0_dev_s2026_20261124-224927",
+  "group_id": "G25C",
+  "config": "M0+A0",
+  "memory": "M0",
+  "adapter": "A0",
+  "seed": 2026,
+  "split": "dev",
+  "config_hash": "f1c935f7080e",
+  "adapter_hash": "none",
+  "backend": "claude",
+  "prompt_hash": "20043fdea53f",
+  "corpus_hash": "6e449a2a1669",
+  "n_sessions": 100,
+  "wall_clock_s": 489.5,
+  "python": "3.12.10",
+  "summary": {
+    "score": 54.88,
+    "accuracy": 0.57,
+    "citation_f1": 0.5932,
+    "abstain_f1": 0.4878,
+    "memory_recall": 0.05,
+    "efficiency": 1.0,
+    "tokens_per_turn": 2534.1,
+    "latency_p50_ms": 1859,
+    "latency_p95_ms": 2400,
+    "ungrounded_rate": 0,
+    "n_turns": 100
+  },
+  "warning": ""
+}
