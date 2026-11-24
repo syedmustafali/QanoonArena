@@ -68,7 +68,7 @@ md(r"""
 
 code(r'''
 # ---- group settings --------------------------------------------------------
-REPO_URL   = "https://github.com/<your-account>/<your-qanoonarena-repo>.git"   # <- our repo
+REPO_URL   = "https://github.com/syedmustafali/QanoonArena.git"   # <- our repo
 GROUP      = "G25"
 TRAIN_TYPE = "A2"              # SFT first, then DPO on correct vs wrong citations
 MEMORY     = "M2"              # our memory: structured fact memory
