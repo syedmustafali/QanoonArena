@@ -1,0 +1,18 @@
+__pycache__/
+*.pyc
+.venv/
+traces/
+submission/
+adapters/
+outputs/
+data_sft*.jsonl
+*.dpo_seed.jsonl
+.ipynb_checkpoints/
+report/*.aux
+report/*.log
+report/*.out
+
+# local secrets (never commit)
+.qa_key
+results/claude_spend.json
+results/claude_spend*.json
