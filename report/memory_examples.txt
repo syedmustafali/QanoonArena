@@ -1,0 +1,61 @@
+### Example 1 - multi-turn fact use (T3 style)
+Turn 1 user: I need help with a matter about care to be taken by bailee. It happened on 4 March 2025.
+  memory_write: added topic=care to be taken by bailee; added offence=bailment; added date=2025-03-04
+Turn 2 user: The other person involved is my brother-in-law.
+  memory_write: added party=brother-in-law
+Turn 3 user: A few people from the area saw what happened.
+  memory_write: nothing (no case facts)
+Turn 4 user: Please keep your answer short.
+  memory_write: nothing (style request only)
+Turn 5 user: Based on what I told you at the start, which section of the Contract Act, 1872 applies to my matter?
+  MEMORY placed in prompt:
+    CASE FACTS the user gave earlier (a later correction replaces the earlier fact):
+    - topic: care to be taken by bailee [turn 1]
+    - offence: bailment [turn 1]
+    - date: 2025-03-04 (4 March 2025) [turn 1]
+    - party: brother-in-law [turn 2]
+  retrieval hint: care to be taken by bailee bailment
+  top-5 retrieved: ['CA-151', 'CA-153', 'CA-152', 'CA-158', 'CA-148']
+  M0 baseline top-5: ['SHC-135973', 'SHC-122208', 'SHC-137410', 'SHC-122208', 'CA-17']
+  memory_write: added act=CA
+
+### Example 2 - section named early, amendment asked later (T4 style)
+Turn 1 user: I am preparing a case note on section 460 of the Pakistan Penal Code, 1860.
+  memory_write: added act=PPC; added section=PPC-460
+Turn 2 user: My supervisor wants the note to be under two pages.
+  memory_write: nothing (no case facts)
+Turn 3 user: I will submit it next Monday.
+  memory_write: nothing (no case facts)
+Turn 4 user: Was the text of that section changed by a later law? Which law made the change, and in what year?
+  MEMORY placed in prompt:
+    CASE FACTS the user gave earlier (a later correction replaces the earlier fact):
+    - section: Pakistan Penal Code, 1860, section 460: Persons jointly concerned in lurking house trespass or house breaking by night punishable for qatl or hurt caused by one of them [turn 1]
+    - act: Pakistan Penal Code, 1860 [turn 1]
+  retrieval hint: Pakistan Penal Code, 1860, section 460: Persons jointly concerned in lurking house trespass or house breaking by night punishable for qatl or hurt caused by one of them
+  top-5 retrieved: ['PPC-460', 'PPC-459', 'PPC-458', 'PPC-457', 'PPC-456']
+  M0 baseline top-5: ['SHC-105154', 'PPC-489E', 'SHC-112668', 'SHC-124007', 'SRA-21']
+  memory_write: nothing (no case facts)
+
+### Example 3 - user corrects an earlier fact
+Turn 1 user: My friend Bilal stole Rs. 350,000 from my house in Saddar, Karachi on 10 September 2026.
+  memory_write: added offence=theft; added date=2026-09-10; added party=friend Bilal; added amount=Rs. 350,000; added place=Karachi; added place=Saddar
+Turn 2 user: Sorry, I need to correct that. He did not take it from my house. I handed him the Rs. 350,000 myself so that he could buy a used car for me, and he spent the money on himself instead.
+  memory_write: replaced offence=theft; added offence=criminal breach of trust (entrusted money misused); refreshed amount=Rs. 350,000
+Turn 3 user: We have known each other since university.
+  memory_write: nothing (no case facts)
+Turn 4 user: I have not gone to the police yet.
+  memory_write: nothing (no case facts)
+Turn 5 user: Going by the corrected facts, which section of the Pakistan Penal Code, 1860 sets the punishment for what Bilal did?
+  MEMORY placed in prompt:
+    CASE FACTS the user gave earlier (a later correction replaces the earlier fact):
+    - offence: criminal breach of trust (entrusted money misused) [turn 2] (corrected; earlier said: theft - do not use)
+    - party: friend Bilal [turn 1]
+    - date: 2026-09-10 (10 September 2026) [turn 1]
+    - amount: Rs. 350,000 [turn 2]
+    - place: Karachi [turn 1]
+    - place: Saddar [turn 1]
+  retrieval hint: criminal breach of trust (entrusted money misused)
+  top-5 retrieved: ['PPC-405', 'PPC-405', 'PPC-407', 'PPC-408', 'PPC-406']
+  M0 baseline top-5: ['PPC-346', 'PPC-87', 'PPC-39', 'SHC-115599', 'SHC-139220']
+  memory_write: added act=PPC
+

@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang='en'>
+<head>
+<meta charset='utf-8'>
+<title>G25C dashboard (dev)</title>
+<style>
+body { font-family: Segoe UI, Arial, sans-serif; color: #1b1b1b; background: #ffffff; margin: 24px; }
+h1 { margin: 0 0 4px 0; font-size: 22px; }
+h2 { font-size: 17px; margin: 28px 0 8px 0; border-bottom: 1px solid #ddd; padding-bottom: 4px; }
+.sub { color: #555; margin: 0 0 16px 0; }
+.banner { background: #c62828; color: #fff; padding: 10px 14px; font-weight: bold; border-radius: 4px; margin: 12px 0; }
+.note { background: #fff8e1; border: 1px solid #f0d58c; padding: 8px 12px; border-radius: 4px; margin: 8px 0; }
+table { border-collapse: collapse; font-size: 13px; margin: 6px 0; }
+th, td { border: 1px solid #ccc; padding: 5px 9px; text-align: right; }
+th { background: #f2f2f2; }
+td:first-child, th:first-child { text-align: left; font-weight: bold; }
+.range { color: #666; font-size: 11px; }
+.missing-row td { color: #999; font-style: italic; text-align: left; }
+.scroll { overflow-x: auto; }
+.charts { display: flex; flex-wrap: wrap; gap: 14px; }
+.chart { border: 1px solid #e3e3e3; border-radius: 4px; padding: 4px; background: #fff; page-break-inside: avoid; }
+svg text { font-family: Segoe UI, Arial, sans-serif; }
+.ctitle { font-size: 13px; font-weight: bold; fill: #1b1b1b; }
+.tick { font-size: 11px; fill: #444; }
+.seeds { font-size: 10px; fill: #777; }
+.value { font-size: 11px; font-weight: bold; fill: #1b1b1b; }
+.missing { font-size: 11px; fill: #999; font-style: italic; }
+.grid { stroke: #e6e6e6; stroke-width: 1; }
+.whisker { stroke: #222; stroke-width: 1.5; }
+.legend { font-size: 12px; color: #444; }
+@media print { body { margin: 8mm; } .chart { border-color: #bbb; } }
+</style>
+</head>
+<body>
+<h1>QanoonArena dashboard: G25C, split <code>dev</code></h1>
+<p class='sub'>Each value is the mean over the seeds run so far; (min&ndash;max) and the chart whiskers show the spread between seeds.</p>
+<h2>All metrics</h2><div class='scroll'><table><tr><th>Version</th><th>Seeds</th>
+<th>score</th>
+<th>accuracy</th>
+<th>citation_f1</th>
+<th>abstain_f1</th>
+<th>memory_recall</th>
+<th>efficiency</th>
+<th>tokens_per_turn</th>
+<th>latency_p50_ms</th>
+<th>latency_p95_ms</th>
+<th>ungrounded_rate</th>
+<th>n_turns</th>
+</tr>
+<tr><td>M0+A0</td><td>13, 42, 2026</td><td>54.75 <span class='range'>(53.83&ndash;55.55)</span></td><td>0.570 <span class='range'>(0.560&ndash;0.580)</span></td><td>0.585 <span class='range'>(0.581&ndash;0.593)</span></td><td>0.490 <span class='range'>(0.482&ndash;0.500)</span></td><td>0.050 <span class='range'>(0.025&ndash;0.075)</span></td><td>1.000</td><td>2534 <span class='range'>(2534&ndash;2535)</span></td><td>1813 <span class='range'>(1781&ndash;1859)</span></td><td>2344 <span class='range'>(2281&ndash;2400)</span></td><td>0.000</td><td>100</td></tr>
+<tr><td>M2+A0</td><td>13, 42, 2026</td><td>75.66 <span class='range'>(75.13&ndash;76.71)</span></td><td>0.757 <span class='range'>(0.750&ndash;0.770)</span></td><td>0.844 <span class='range'>(0.832&ndash;0.851)</span></td><td>0.628 <span class='range'>(0.625&ndash;0.635)</span></td><td>0.525 <span class='range'>(0.500&ndash;0.550)</span></td><td>1.000</td><td>2052 <span class='range'>(2050&ndash;2054)</span></td><td>1822 <span class='range'>(1786&ndash;1855)</span></td><td>2538 <span class='range'>(2514&ndash;2582)</span></td><td>0.000</td><td>100</td></tr>
+<tr class='missing-row'><td>M0+A2</td><td colspan='12'>not run yet</td></tr>
+<tr class='missing-row'><td>M2+A2</td><td colspan='12'>not run yet</td></tr>
+</table></div>
+<h2>Charts</h2><p class='legend'>Bar = mean over seeds, whisker = min to max seed. Hover a bar for the exact numbers.</p><div class='charts'>
+<div class='chart'><svg viewBox="0 0 380 240" width="380" height="240" role="img" aria-label="Composite score (0-100)">
+<text x="48" y="18" class="ctitle">Composite score (0-100)</text>
+<line x1="48" x2="368" y1="196.0" y2="196.0" class="grid"/>
+<text x="42" y="200.0" class="tick" text-anchor="end">0</text>
+<line x1="48" x2="368" y1="115.0" y2="115.0" class="grid"/>
+<text x="42" y="119.0" class="tick" text-anchor="end">50</text>
+<line x1="48" x2="368" y1="34.0" y2="34.0" class="grid"/>
+<text x="42" y="38.0" class="tick" text-anchor="end">100</text>
+<text x="88.0" y="212" class="tick" text-anchor="middle">M0+A0</text>
+<g><title>M0+A0: mean 54.8, min 53.8, max 55.5, 3 seed(s)</title><rect x="65.0" y="107.3" width="46.0" height="88.7" fill="#2a78d6" rx="3"/></g>
+<line x1="88.0" x2="88.0" y1="108.8" y2="106.0" class="whisker"/>
+<line x1="82.0" x2="94.0" y1="108.8" y2="108.8" class="whisker"/>
+<line x1="82.0" x2="94.0" y1="106.0" y2="106.0" class="whisker"/>
+<text x="88.0" y="100.0" class="value" text-anchor="middle">54.8</text>
+<text x="88.0" y="226" class="seeds" text-anchor="middle">3 seeds</text>
+<text x="168.0" y="212" class="tick" text-anchor="middle">M2+A0</text>
+<g><title>M2+A0: mean 75.7, min 75.1, max 76.7, 3 seed(s)</title><rect x="145.0" y="73.4" width="46.0" height="122.6" fill="#eb6834" rx="3"/></g>
+<line x1="168.0" x2="168.0" y1="74.3" y2="71.7" class="whisker"/>
+<line x1="162.0" x2="174.0" y1="74.3" y2="74.3" class="whisker"/>
+<line x1="162.0" x2="174.0" y1="71.7" y2="71.7" class="whisker"/>
+<text x="168.0" y="65.7" class="value" text-anchor="middle">75.7</text>
+<text x="168.0" y="226" class="seeds" text-anchor="middle">3 seeds</text>
+<text x="248.0" y="212" class="tick" text-anchor="middle">M0+A2</text>
+<text x="248.0" y="188.0" class="missing" text-anchor="middle">not run yet</text>
+<text x="328.0" y="212" class="tick" text-anchor="middle">M2+A2</text>
+<text x="328.0" y="188.0" class="missing" text-anchor="middle">not run yet</text>
+</svg></div>
+<div class='chart'><svg viewBox="0 0 380 240" width="380" height="240" role="img" aria-label="Accuracy">
+<text x="48" y="18" class="ctitle">Accuracy</text>
+<line x1="48" x2="368" y1="196.0" y2="196.0" class="grid"/>
+<text x="42" y="200.0" class="tick" text-anchor="end">0</text>
+<line x1="48" x2="368" y1="115.0" y2="115.0" class="grid"/>
+<text x="42" y="119.0" class="tick" text-anchor="end">0.5</text>
+<line x1="48" x2="368" y1="34.0" y2="34.0" class="grid"/>
+<text x="42" y="38.0" class="tick" text-anchor="end">1</text>
+<text x="88.0" y="212" class="tick" text-anchor="middle">M0+A0</text>
+<g><title>M0+A0: mean 0.570, min 0.560, max 0.580, 3 seed(s)</title><rect x="65.0" y="103.7" width="46.0" height="92.3" fill="#2a78d6" rx="3"/></g>
+<line x1="88.0" x2="88.0" y1="105.3" y2="102.0" class="whisker"/>
+<line x1="82.0" x2="94.0" y1="105.3" y2="105.3" class="whisker"/>
+<line x1="82.0" x2="94.0" y1="102.0" y2="102.0" class="whisker"/>
+<text x="88.0" y="96.0" class="value" text-anchor="middle">0.570</text>
+<text x="88.0" y="226" class="seeds" text-anchor="middle">3 seeds</text>
+<text x="168.0" y="212" class="tick" text-anchor="middle">M2+A0</text>
+<g><title>M2+A0: mean 0.757, min 0.750, max 0.770, 3 seed(s)</title><rect x="145.0" y="73.4" width="46.0" height="122.6" fill="#eb6834" rx="3"/></g>
+<line x1="168.0" x2="168.0" y1="74.5" y2="71.3" class="whisker"/>
+<line x1="162.0" x2="174.0" y1="74.5" y2="74.5" class="whisker"/>
+<line x1="162.0" x2="174.0" y1="71.3" y2="71.3" class="whisker"/>
+<text x="168.0" y="65.3" class="value" text-anchor="middle">0.757</text>
+<text x="168.0" y="226" class="seeds" text-anchor="middle">3 seeds</text>
+<text x="248.0" y="212" class="tick" text-anchor="middle">M0+A2</text>
+<text x="248.0" y="188.0" class="missing" text-anchor="middle">not run yet</text>
+<text x="328.0" y="212" class="tick" text-anchor="middle">M2+A2</text>
+<text x="328.0" y="188.0" class="missing" text-anchor="middle">not run yet</text>
+</svg></div>
+<div class='chart'><svg viewBox="0 0 380 240" width="380" height="240" role="img" aria-label="Citation F1">
+<text x="48" y="18" class="ctitle">Citation F1</text>
+<line x1="48" x2="368" y1="196.0" y2="196.0" class="grid"/>
+<text x="42" y="200.0" class="tick" text-anchor="end">0</text>
+<line x1="48" x2="368" y1="115.0" y2="115.0" class="grid"/>
+<text x="42" y="119.0" class="tick" text-anchor="end">0.5</text>
+<line x1="48" x2="368" y1="34.0" y2="34.0" class="grid"/>
+<text x="42" y="38.0" class="tick" text-anchor="end">1</text>
+<text x="88.0" y="212" class="tick" text-anchor="middle">M0+A0</text>
+<g><title>M0+A0: mean 0.585, min 0.581, max 0.593, 3 seed(s)</title><rect x="65.0" y="101.2" width="46.0" height="94.8" fill="#2a78d6" rx="3"/></g>
+<line x1="88.0" x2="88.0" y1="101.8" y2="99.9" class="whisker"/>
+<line x1="82.0" x2="94.0" y1="101.8" y2="101.8" class="whisker"/>
+<line x1="82.0" x2="94.0" y1="99.9" y2="99.9" class="whisker"/>
+<text x="88.0" y="93.9" class="value" text-anchor="middle">0.585</text>
+<text x="88.0" y="226" class="seeds" text-anchor="middle">3 seeds</text>
+<text x="168.0" y="212" class="tick" text-anchor="middle">M2+A0</text>
+<g><title>M2+A0: mean 0.844, min 0.832, max 0.851, 3 seed(s)</title><rect x="145.0" y="59.3" width="46.0" height="136.7" fill="#eb6834" rx="3"/></g>
+<line x1="168.0" x2="168.0" y1="61.3" y2="58.1" class="whisker"/>
+<line x1="162.0" x2="174.0" y1="61.3" y2="61.3" class="whisker"/>
+<line x1="162.0" x2="174.0" y1="58.1" y2="58.1" class="whisker"/>
+<text x="168.0" y="52.1" class="value" text-anchor="middle">0.844</text>
+<text x="168.0" y="226" class="seeds" text-anchor="middle">3 seeds</text>
+<text x="248.0" y="212" class="tick" text-anchor="middle">M0+A2</text>
+<text x="248.0" y="188.0" class="missing" text-anchor="middle">not run yet</text>
+<text x="328.0" y="212" class="tick" text-anchor="middle">M2+A2</text>
+<text x="328.0" y="188.0" class="missing" text-anchor="middle">not run yet</text>
+</svg></div>
+<div class='chart'><svg viewBox="0 0 380 240" width="380" height="240" role="img" aria-label="Memory recall">
+<text x="48" y="18" class="ctitle">Memory recall</text>
+<line x1="48" x2="368" y1="196.0" y2="196.0" class="grid"/>
+<text x="42" y="200.0" class="tick" text-anchor="end">0</text>
+<line x1="48" x2="368" y1="115.0" y2="115.0" class="grid"/>
+<text x="42" y="119.0" class="tick" text-anchor="end">0.5</text>
+<line x1="48" x2="368" y1="34.0" y2="34.0" class="grid"/>
+<text x="42" y="38.0" class="tick" text-anchor="end">1</text>
+<text x="88.0" y="212" class="tick" text-anchor="middle">M0+A0</text>
+<g><title>M0+A0: mean 0.050, min 0.025, max 0.075, 3 seed(s)</title><rect x="65.0" y="187.9" width="46.0" height="8.1" fill="#2a78d6" rx="3"/></g>
+<line x1="88.0" x2="88.0" y1="191.9" y2="183.8" class="whisker"/>
+<line x1="82.0" x2="94.0" y1="191.9" y2="191.9" class="whisker"/>
+<line x1="82.0" x2="94.0" y1="183.8" y2="183.8" class="whisker"/>
+<text x="88.0" y="177.8" class="value" text-anchor="middle">0.050</text>
+<text x="88.0" y="226" class="seeds" text-anchor="middle">3 seeds</text>
+<text x="168.0" y="212" class="tick" text-anchor="middle">M2+A0</text>
+<g><title>M2+A0: mean 0.525, min 0.500, max 0.550, 3 seed(s)</title><rect x="145.0" y="111.0" width="46.0" height="85.0" fill="#eb6834" rx="3"/></g>
+<line x1="168.0" x2="168.0" y1="115.0" y2="106.9" class="whisker"/>
+<line x1="162.0" x2="174.0" y1="115.0" y2="115.0" class="whisker"/>
+<line x1="162.0" x2="174.0" y1="106.9" y2="106.9" class="whisker"/>
+<text x="168.0" y="100.9" class="value" text-anchor="middle">0.525</text>
+<text x="168.0" y="226" class="seeds" text-anchor="middle">3 seeds</text>
+<text x="248.0" y="212" class="tick" text-anchor="middle">M0+A2</text>
+<text x="248.0" y="188.0" class="missing" text-anchor="middle">not run yet</text>
+<text x="328.0" y="212" class="tick" text-anchor="middle">M2+A2</text>
+<text x="328.0" y="188.0" class="missing" text-anchor="middle">not run yet</text>
+</svg></div>
+<div class='chart'><svg viewBox="0 0 380 240" width="380" height="240" role="img" aria-label="Tokens per turn (lower is better)">
+<text x="48" y="18" class="ctitle">Tokens per turn (lower is better)</text>
+<line x1="48" x2="368" y1="196.0" y2="196.0" class="grid"/>
+<text x="42" y="200.0" class="tick" text-anchor="end">0</text>
+<line x1="48" x2="368" y1="115.0" y2="115.0" class="grid"/>
+<text x="42" y="119.0" class="tick" text-anchor="end">2500</text>
+<line x1="48" x2="368" y1="34.0" y2="34.0" class="grid"/>
+<text x="42" y="38.0" class="tick" text-anchor="end">5000</text>
+<text x="88.0" y="212" class="tick" text-anchor="middle">M0+A0</text>
+<g><title>M0+A0: mean 2534, min 2534, max 2535, 3 seed(s)</title><rect x="65.0" y="113.9" width="46.0" height="82.1" fill="#2a78d6" rx="3"/></g>
+<line x1="88.0" x2="88.0" y1="113.9" y2="113.9" class="whisker"/>
+<line x1="82.0" x2="94.0" y1="113.9" y2="113.9" class="whisker"/>
+<line x1="82.0" x2="94.0" y1="113.9" y2="113.9" class="whisker"/>
+<text x="88.0" y="107.9" class="value" text-anchor="middle">2534</text>
+<text x="88.0" y="226" class="seeds" text-anchor="middle">3 seeds</text>
+<text x="168.0" y="212" class="tick" text-anchor="middle">M2+A0</text>
+<g><title>M2+A0: mean 2052, min 2050, max 2054, 3 seed(s)</title><rect x="145.0" y="129.5" width="46.0" height="66.5" fill="#eb6834" rx="3"/></g>
+<line x1="168.0" x2="168.0" y1="129.6" y2="129.5" class="whisker"/>
+<line x1="162.0" x2="174.0" y1="129.6" y2="129.6" class="whisker"/>
+<line x1="162.0" x2="174.0" y1="129.5" y2="129.5" class="whisker"/>
+<text x="168.0" y="123.5" class="value" text-anchor="middle">2052</text>
+<text x="168.0" y="226" class="seeds" text-anchor="middle">3 seeds</text>
+<text x="248.0" y="212" class="tick" text-anchor="middle">M0+A2</text>
+<text x="248.0" y="188.0" class="missing" text-anchor="middle">not run yet</text>
+<text x="328.0" y="212" class="tick" text-anchor="middle">M2+A2</text>
+<text x="328.0" y="188.0" class="missing" text-anchor="middle">not run yet</text>
+</svg></div>
+<div class='chart'><svg viewBox="0 0 380 240" width="380" height="240" role="img" aria-label="p50 latency, ms (lower is better)">
+<text x="48" y="18" class="ctitle">p50 latency, ms (lower is better)</text>
+<line x1="48" x2="368" y1="196.0" y2="196.0" class="grid"/>
+<text x="42" y="200.0" class="tick" text-anchor="end">0</text>
+<line x1="48" x2="368" y1="115.0" y2="115.0" class="grid"/>
+<text x="42" y="119.0" class="tick" text-anchor="end">1250</text>
+<line x1="48" x2="368" y1="34.0" y2="34.0" class="grid"/>
+<text x="42" y="38.0" class="tick" text-anchor="end">2500</text>
+<text x="88.0" y="212" class="tick" text-anchor="middle">M0+A0</text>
+<g><title>M0+A0: mean 1813, min 1781, max 1859, 3 seed(s)</title><rect x="65.0" y="78.5" width="46.0" height="117.5" fill="#2a78d6" rx="3"/></g>
+<line x1="88.0" x2="88.0" y1="80.6" y2="75.5" class="whisker"/>
+<line x1="82.0" x2="94.0" y1="80.6" y2="80.6" class="whisker"/>
+<line x1="82.0" x2="94.0" y1="75.5" y2="75.5" class="whisker"/>
+<text x="88.0" y="69.5" class="value" text-anchor="middle">1813</text>
+<text x="88.0" y="226" class="seeds" text-anchor="middle">3 seeds</text>
+<text x="168.0" y="212" class="tick" text-anchor="middle">M2+A0</text>
+<g><title>M2+A0: mean 1822, min 1786, max 1855, 3 seed(s)</title><rect x="145.0" y="78.0" width="46.0" height="118.0" fill="#eb6834" rx="3"/></g>
+<line x1="168.0" x2="168.0" y1="80.3" y2="75.8" class="whisker"/>
+<line x1="162.0" x2="174.0" y1="80.3" y2="80.3" class="whisker"/>
+<line x1="162.0" x2="174.0" y1="75.8" y2="75.8" class="whisker"/>
+<text x="168.0" y="69.8" class="value" text-anchor="middle">1822</text>
+<text x="168.0" y="226" class="seeds" text-anchor="middle">3 seeds</text>
+<text x="248.0" y="212" class="tick" text-anchor="middle">M0+A2</text>
+<text x="248.0" y="188.0" class="missing" text-anchor="middle">not run yet</text>
+<text x="328.0" y="212" class="tick" text-anchor="middle">M2+A2</text>
+<text x="328.0" y="188.0" class="missing" text-anchor="middle">not run yet</text>
+</svg></div>
+<div class='chart'><svg viewBox="0 0 380 240" width="380" height="240" role="img" aria-label="Ungrounded-citation rate (lower is better)">
+<text x="48" y="18" class="ctitle">Ungrounded-citation rate (lower is better)</text>
+<line x1="48" x2="368" y1="196.0" y2="196.0" class="grid"/>
+<text x="42" y="200.0" class="tick" text-anchor="end">0</text>
+<line x1="48" x2="368" y1="115.0" y2="115.0" class="grid"/>
+<text x="42" y="119.0" class="tick" text-anchor="end">0.5</text>
+<line x1="48" x2="368" y1="34.0" y2="34.0" class="grid"/>
+<text x="42" y="38.0" class="tick" text-anchor="end">1</text>
+<text x="88.0" y="212" class="tick" text-anchor="middle">M0+A0</text>
+<g><title>M0+A0: mean 0.000, min 0.000, max 0.000, 3 seed(s)</title><rect x="65.0" y="196.0" width="46.0" height="0.0" fill="#2a78d6" rx="3"/></g>
+<line x1="88.0" x2="88.0" y1="196.0" y2="196.0" class="whisker"/>
+<line x1="82.0" x2="94.0" y1="196.0" y2="196.0" class="whisker"/>
+<line x1="82.0" x2="94.0" y1="196.0" y2="196.0" class="whisker"/>
+<text x="88.0" y="190.0" class="value" text-anchor="middle">0.000</text>
+<text x="88.0" y="226" class="seeds" text-anchor="middle">3 seeds</text>
+<text x="168.0" y="212" class="tick" text-anchor="middle">M2+A0</text>
+<g><title>M2+A0: mean 0.000, min 0.000, max 0.000, 3 seed(s)</title><rect x="145.0" y="196.0" width="46.0" height="0.0" fill="#eb6834" rx="3"/></g>
+<line x1="168.0" x2="168.0" y1="196.0" y2="196.0" class="whisker"/>
+<line x1="162.0" x2="174.0" y1="196.0" y2="196.0" class="whisker"/>
+<line x1="162.0" x2="174.0" y1="196.0" y2="196.0" class="whisker"/>
+<text x="168.0" y="190.0" class="value" text-anchor="middle">0.000</text>
+<text x="168.0" y="226" class="seeds" text-anchor="middle">3 seeds</text>
+<text x="248.0" y="212" class="tick" text-anchor="middle">M0+A2</text>
+<text x="248.0" y="188.0" class="missing" text-anchor="middle">not run yet</text>
+<text x="328.0" y="212" class="tick" text-anchor="middle">M2+A2</text>
+<text x="328.0" y="188.0" class="missing" text-anchor="middle">not run yet</text>
+</svg></div>
+</div>
+<h2>Accuracy by question family</h2><table><tr><th>Version</th>
+<th>T1</th>
+<th>T2</th>
+<th>T3</th>
+<th>T4</th>
+<th>T5</th>
+</tr>
+<tr><td>M0+A0</td><td>0.950</td><td>0.800</td><td>0.000</td><td>0.100 <span class='range'>(0.050&ndash;0.150)</span></td><td>1.000</td></tr>
+<tr><td>M2+A0</td><td>0.950</td><td>0.783 <span class='range'>(0.750&ndash;0.800)</span></td><td>0.450 <span class='range'>(0.400&ndash;0.500)</span></td><td>0.600 <span class='range'>(0.550&ndash;0.700)</span></td><td>1.000</td></tr>
+<tr class='missing-row'><td>M0+A2</td><td colspan='5'>not run yet</td></tr>
+<tr class='missing-row'><td>M2+A2</td><td colspan='5'>not run yet</td></tr>
+</table>
+<p class='legend'>T1 statute, T2 judgment, T3 multi-turn memory, T4 amendment history, T5 should refuse (accuracy = abstained correctly).</p>
+</body>
+</html>

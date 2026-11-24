@@ -1,0 +1,61 @@
+config,seed,session_id,turn,code,secondary_code,note
+M0+A0,13,DEV-T1-0006,1,E8,,auto: reply was not valid JSON
+M0+A0,13,DEV-T1-0010,1,E7,E1,auto: refused although gold PPC-332 was NOT retrieved
+M0+A0,13,DEV-T2-0023,1,E1,,auto: no rule matched; check retrieval
+M0+A0,13,DEV-T2-0031,1,E7,,auto: refused although gold SHC-150237 was in the prompt
+M0+A0,13,DEV-T2-0033,1,E7,,auto: refused although gold SHC-149333 was in the prompt
+M0+A0,13,DEV-T2-0034,1,E7,,auto: answer text names the right answer (dismissed) but abstain flag set true (hedging)
+M0+A0,13,DEV-T3-0041,5,E7,E1,auto: answer text names the right answer (86) but abstain flag set true (hedging)
+M0+A0,13,DEV-T3-0042,5,E7,E1,auto: refused although gold PPC-338E was in the prompt
+M0+A0,13,DEV-T3-0043,5,E7,E1,auto: answer text names the right answer (173) but abstain flag set true (hedging)
+M0+A0,13,DEV-T3-0044,4,E7,E1,auto: answer text names the right answer (26) but abstain flag set true (hedging)
+M0+A0,13,DEV-T3-0045,4,E7,E1,auto: answer text names the right answer (145) but abstain flag set true (hedging)
+M0+A0,13,DEV-T3-0046,4,E7,E1,auto: answer text names the right answer (413) but abstain flag set true (hedging)
+M0+A0,13,DEV-T3-0047,5,E7,E1,auto: answer text names the right answer (145) but abstain flag set true (hedging)
+M0+A0,13,DEV-T3-0048,5,E3,E7,"auto: fact from turn 1 was outside the memory, so gold TPA-116 was never retrieved; bot then refused"
+M0+A0,13,DEV-T3-0049,4,E3,E7,"auto: fact from turn 1 was outside the memory, so gold PPC-300 was never retrieved; bot then refused"
+M0+A0,13,DEV-T4-0061,4,E7,E1,auto: answer text names the right answer (1960) but abstain flag set true (hedging)
+M0+A0,13,DEV-T4-0062,4,E7,E1,auto: answer text names the right answer (1929) but abstain flag set true (hedging)
+M0+A0,13,DEV-T4-0063,5,E7,E1,auto: answer text names the right answer (1972) but abstain flag set true (hedging)
+M0+A0,13,DEV-T4-0064,4,E7,E1,auto: answer text names the right answer (2018) but abstain flag set true (hedging)
+M0+A0,13,DEV-T4-0065,5,E7,E1,auto: answer text names the right answer (2016) but abstain flag set true (hedging)
+M0+A0,13,DEV-T4-0068,5,E7,E1,auto: answer text names the right answer (1972) but abstain flag set true (hedging)
+M0+A0,42,DEV-T1-0006,1,E8,,auto: reply was not valid JSON
+M0+A0,42,DEV-T1-0010,1,E7,E1,auto: refused although gold PPC-332 was NOT retrieved
+M0+A0,42,DEV-T2-0023,1,E1,,auto: no rule matched; check retrieval
+M0+A0,42,DEV-T2-0031,1,E7,,auto: refused although gold SHC-150237 was in the prompt
+M0+A0,42,DEV-T2-0033,1,E7,,auto: refused although gold SHC-149333 was in the prompt
+M0+A0,42,DEV-T2-0034,1,E7,,auto: answer text names the right answer (dismissed) but abstain flag set true (hedging)
+M0+A0,42,DEV-T4-0066,4,E7,E1,auto: answer text names the right answer (1929) but abstain flag set true (hedging)
+M0+A0,42,DEV-T4-0067,4,E7,E1,auto: answer text names the right answer (2010) but abstain flag set true (hedging)
+M0+A0,2026,DEV-T1-0006,1,E8,,auto: reply was not valid JSON
+M0+A0,2026,DEV-T1-0010,1,E7,E1,auto: refused although gold PPC-332 was NOT retrieved
+M0+A0,2026,DEV-T2-0023,1,E1,,auto: no rule matched; check retrieval
+M2+A0,13,DEV-T1-0010,1,E8,E7,auto: reply was not valid JSON; also E7: abstained but gold has an answer
+M2+A0,13,DEV-T2-0023,1,E1,,auto: no rule matched; check retrieval
+M2+A0,13,DEV-T2-0026,1,E7,,auto: answer text names the right answer (115) but abstain flag set true (hedging)
+M2+A0,13,DEV-T2-0031,1,E7,,auto: refused although gold SHC-150237 was in the prompt
+M2+A0,13,DEV-T2-0032,1,E8,,auto: reply was not valid JSON
+M2+A0,13,DEV-T2-0033,1,E7,,auto: refused although gold SHC-149333 was in the prompt
+M2+A0,13,DEV-T2-0034,1,E7,,auto: answer text names the right answer (dismissed) but abstain flag set true (hedging)
+M2+A0,13,DEV-T3-0041,5,E7,E5,auto: answer text names the right answer (86) but abstain flag set true (hedging)
+M2+A0,13,DEV-T3-0042,5,E7,E3,auto: answer text names the right answer (338E) but abstain flag set true (hedging)
+M2+A0,13,DEV-T3-0043,5,E7,E5,auto: answer text names the right answer (173) but abstain flag set true (hedging)
+M2+A0,13,DEV-T3-0045,4,E8,E5,auto: reply was not valid JSON; also E5: cited PPC-151 not in gold
+M2+A0,13,DEV-T3-0046,4,E8,E5,auto: reply was not valid JSON; also E5: cited PPC-410/PPC-411 not in gold
+M2+A0,13,DEV-T3-0047,5,E7,E5,auto: answer text names the right answer (145) but abstain flag set true (hedging)
+M2+A0,13,DEV-T3-0049,4,E8,E3,auto: reply was not valid JSON; also E3: key fact from an earlier turn not found in memory text
+M2+A0,13,DEV-T4-0061,4,E7,,auto: answer text names the right answer (1960) but abstain flag set true (hedging)
+M2+A0,13,DEV-T4-0062,4,E7,,auto: answer text names the right answer (1929) but abstain flag set true (hedging)
+M2+A0,13,DEV-T4-0064,4,E7,E5,auto: answer text names the right answer (2018) but abstain flag set true (hedging)
+M2+A0,13,DEV-T4-0066,4,E7,,auto: answer text names the right answer (1929) but abstain flag set true (hedging)
+M2+A0,13,DEV-T4-0069,4,E7,,auto: answer text names the right answer (2001) but abstain flag set true (hedging)
+M2+A0,13,DEV-T4-0070,4,E7,,auto: answer text names the right answer (1964) but abstain flag set true (hedging)
+M2+A0,13,DEV-T4-0071,5,E8,,auto: reply was not valid JSON
+M2+A0,42,DEV-T1-0006,1,E8,,auto: reply was not valid JSON
+M2+A0,42,DEV-T1-0010,1,E7,E1,auto: refused although gold PPC-332 was NOT retrieved
+M2+A0,42,DEV-T2-0023,1,E7,,auto: refused although gold SHC-125697 was in the prompt
+M2+A0,42,DEV-T2-0031,1,E7,,auto: refused although gold SHC-150237 was in the prompt
+M2+A0,42,DEV-T3-0044,4,E7,,auto: answer text names the right answer (26) but abstain flag set true (hedging)
+M2+A0,42,DEV-T4-0065,5,E7,,auto: answer text names the right answer (2016) but abstain flag set true (hedging)
+M2+A0,2026,DEV-T1-0010,1,E7,E1,auto: refused although gold PPC-332 was NOT retrieved

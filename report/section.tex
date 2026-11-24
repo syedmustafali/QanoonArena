@@ -1,0 +1,224 @@
+% =====================================================================
+% QanoonArena - AI-4016 Assignment 3 - Step 6 paper section, Group G25
+% Compile:  pdflatex section.tex   (from the report/ folder)
+% Red \todo{} marks = numbers that only exist after the Colab runs.
+% =====================================================================
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=2.2cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{mathptmx}          % Times
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage[hidelinks]{hyperref}
+\usepackage{enumitem}
+
+% ---- fill these in ---------------------------------------------------
+\newcommand{\groupid}{G25}
+\newcommand{\memtype}{M2 (structured fact memory)}
+\newcommand{\traintype}{A2 (QLoRA SFT + DPO)}
+\newcommand{\members}{\todo{Member One, Member Two, Member Three}}
+% ----------------------------------------------------------------------
+\newcommand{\todo}[1]{\textcolor{red}{[TODO: #1]}}
+
+\title{QanoonArena: \memtype{} with \traintype{}\\[2pt]\large Group \groupid{}}
+\author{\members}
+\date{AI-4016 Agentic AI, Fall 2026, FAST-NUCES Islamabad}
+
+\begin{document}
+\maketitle
+
+\section{Method}
+\label{sec:\groupid-method}
+
+\subsection{Memory}
+Our memory (\texttt{agent/memory/m2\_facts.py}) keeps, for each conversation, a table of typed
+case facts: \emph{section} (resolved to a corpus id, e.g.\ \texttt{PPC-460}, with its Act and title),
+\emph{case} (party names or case number), \emph{topic} (``a matter about \dots''), \emph{offence},
+\emph{date} (normalised to ISO), \emph{party}, \emph{act}, \emph{amount}, \emph{place}, and \emph{cited}
+(a grounded citation from an earlier answer). Facts are extracted from the \emph{user} message by
+regular-expression rules and a corpus look-up, so extraction costs no model tokens and does not
+depend on the seed.
+
+\textbf{Write.} After each answer, each candidate gets
+$\mathrm{keep}=\mathrm{prior}(\mathrm{type})\times\mathrm{confidence}$ (priors from 1.0 for sections
+to 0.45 for places); candidates below 0.35 are dropped. Repeated facts refresh the existing row
+instead of adding a duplicate. Style requests, small talk, retrieved documents, raw model text,
+abstentions and ungrounded citations are never written. A message with a correction cue
+(``sorry'', ``correction'', ``I meant'', ``actually'', ``X, not Y'') marks every older active fact of
+the same type as \emph{replaced} and stores the new one with confidence 1.0.
+
+\textbf{Read.} Before answering, active facts are ranked by the Lecture~10 score
+$0.5\cdot\mathrm{importance}+0.3\cdot\mathrm{relevance}+0.2\cdot 0.85^{\Delta\mathrm{turns}}$. Relevance is
+word overlap plus boosts when the question asks for that kind of fact (``this section'' $\rightarrow$
+section, ``my matter'' $\rightarrow$ topic). The top 12 rows (\texttt{QA\_M2\_MAX\_FACTS}) that fit the
+768-token budget are shown as a short ``CASE FACTS'' table. A replaced fact appears only as
+``corrected; earlier said: X -- do not use''. When the new message points back to earlier turns,
+the remembered section label, topic, offence and case name are added to the BM25 query
+(\texttt{retrieval\_hint}). Remembered section ids are returned as \texttt{doc\_ids}, so citing them
+counts as grounded.
+
+\subsection{Training}
+SFT data is \texttt{harness.build\_sft\_data} on the training split: 1851 examples
+(T1 800, T2 358, T3 199, T4 307, T5 187) in the exact run-time prompt format. DPO uses 1851 pairs from
+\texttt{agent/train/build\_dpo\_pairs.py} (seed 13). The chosen answer is the gold one. The rejected
+answer keeps the gold text and changes only the citation (and the section number or Act name in
+the text), giving \emph{hard} negatives: an adjacent section of the same Act (375), a non-gold document
+shown in the prompt (375), the same number under another Act (374), an id that does not exist (374),
+refusing an answerable question (166), and answering a T5 question confidently (187). Both files pass
+\texttt{harness.leakage\_check}. QLoRA (4-bit NF4) with LoRA $r{=}16$, $\alpha{=}32$, dropout 0.05 on all
+attention and MLP projections; SFT for 2 epochs at lr $2\times10^{-4}$, then DPO for 1 epoch at
+lr $5\times10^{-5}$, $\beta{=}0.1$, reference = SFT model with the adapter off; max length 2048.
+GPU \todo{T4}, SFT \todo{x} min, DPO \todo{y} min. Adapter: \todo{link}, hash \todo{hash}.
+
+\subsection{Citation monitor}
+\texttt{agent/cite\_check.py} uses the policy \emph{normalise $\rightarrow$ drop $\rightarrow$ block}.
+Citation ids are first normalised (\texttt{PPC 489-F}$\rightarrow$\texttt{PPC-489F}, chunk suffixes removed).
+Citations that do not exist, or that the bot did not see this turn, are dropped. If an answer
+cited sources and \emph{none} of them was grounded, it is turned into an abstention. Such an
+answer rests on text the bot never saw, which is the most common way a lay user is misled.
+Every action is logged in the \texttt{cite\_check} span.
+
+\section{Results}
+\label{sec:\groupid-results}
+
+Table~\ref{tab:\groupid-main} gives the four versions on the practice set (mean over the three fixed
+seeds, 95\% bootstrap CIs over conversations; rows from
+\texttt{python -m harness.summarize --group \groupid{} --split dev --latex}, also written to
+\texttt{report/table\_2x2.tex} by the notebook).
+
+\begin{table}[h]
+\centering\small
+\caption{Four versions of group \groupid{} on the practice set (mean of 3 seeds, 95\% CI).}
+\label{tab:\groupid-main}
+\begin{tabular}{lcccccr}
+\toprule
+Version & Score & Accuracy & Citation F1 & Abstain F1 & Memory recall & Tokens/turn \\
+\midrule
+M0+A0 & \todo{} & & & & & \\
+M2+A0 & & & & & & \\
+M0+A2 & & & & & & \\
+M2+A2 & & & & & & \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Where memory helps (model-free check).} Memory and retrieval do not depend on the model, so we
+measured whether the gold document reaches the prompt (\texttt{python -m agent.tools\_retrieval\_check},
+dev, seed 13). With M0, the gold document reached the prompt on 26 of 40 memory-dependent turns
+(T3 11/20, T4 15/20). With M2 it reached the prompt on all 40 (T3 20/20, T4 20/20). The average prompt
+also fell from 1593 to 1303 tokens ($-18\%$), because a compact fact table replaces two raw turns
+that include long bot answers. So M2 should raise memory recall and the efficiency term at the same time.
+
+\begin{table}[h]
+\centering\small
+\caption{Development runs with the Claude Haiku backend (group \texttt{G25C}, A0 only, dev, mean of seeds 13/42/2026,
+95\% bootstrap CI from \texttt{harness.summarize}). \emph{Not} the official backbone; shown because it isolates
+the memory effect before the Qwen runs.}
+\label{tab:\groupid-haiku}
+\begin{tabular}{lcccccr}
+\toprule
+Version & Score & Accuracy & Citation F1 & Abstain F1 & Memory recall & Tokens/turn \\
+\midrule
+M0+A0 & 54.75 [47.7, 60.9] & 0.570 & 0.585 & 0.490 & 0.050 & 2535 \\
+M2+A0 & \textbf{75.66} [69.4, 81.7] & \textbf{0.757} & \textbf{0.844} & \textbf{0.628} & \textbf{0.525} & \textbf{2052} \\
+\bottomrule
+\end{tabular}
+\end{table}
+With Haiku, M2 adds \textbf{+20.9} points over the baseline, and the confidence intervals do not overlap.
+Memory recall rises from 0.05 to 0.53, and tokens per turn fall by 19\%. p50 latency is unchanged
+(1813 vs 1822 ms), because rule-based extraction adds no model call. Spend for all eight Haiku runs was \$0.64.
+
+\paragraph{Effects.} Memory effect: \todo{+x.xx [a, b]} points. Training effect: \todo{+x.xx [a, b]}
+points. Interaction: \todo{+x.xx [a, b]} points. \todo{One sentence each: do memory and training add up,
+overlap or interfere?}
+
+\begin{table}[h]
+\centering\small
+\caption{Ablation inside the memory: facts read per turn (\texttt{QA\_M2\_MAX\_FACTS}), M2+A0, dev, seed 13.
+Haiku dev backend; efficiency recomputed against the M0+A0 seed-13 tokens. Qwen rows: \todo{from notebook}.}
+\label{tab:\groupid-ablation}
+\begin{tabular}{lcccc}
+\toprule
+Setting & Score & Memory recall & Tokens/turn & Memory tokens \\
+\midrule
+4 facts (\texttt{G25X4C}) & 78.95 & 0.600 & 2047 & 25 \\
+12 facts (default, \texttt{G25C}) & 75.13 & 0.525 & 2054 & 29 \\
+24 facts (\texttt{G25X24C}) & 75.92 & 0.550 & 2052 & 29 \\
+\bottomrule
+\end{tabular}
+\end{table}
+The table rarely holds more than 4--6 rows, so a cap of 24 changes almost nothing. A cap of 4 keeps
+only the highest-scoring facts (section/topic/offence). It scored 3.8 points higher on one seed,
+which is within the $\pm$6-point CI, so we keep 12 and report the difference as noise.
+
+\begin{table}[h]
+\centering\small
+\caption{Cost of each version.}
+\label{tab:\groupid-cost}
+\begin{tabular}{lccc}
+\toprule
+Version & Latency p50 (ms) & Latency p95 (ms) & Training GPU-hours \\
+\midrule
+M0+A0 & \todo{} & & 0 \\
+M2+A0 & & & 0 \\
+M0+A2 & & & \todo{} \\
+M2+A2 & & & \todo{} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Analysis}
+\label{sec:\groupid-analysis}
+
+\begin{table}[h]
+\centering\small
+\caption{Labelled failures per version (codes E1 to E8, from \texttt{ERRORS.csv}).}
+\label{tab:\groupid-errors}
+\begin{tabular}{lcccccccc}
+\toprule
+Version & E1 & E2 & E3 & E4 & E5 & E6 & E7 & E8 \\
+\midrule
+M0+A0 (Haiku) & 3 & 0 & 2 & 0 & 0 & 0 & 24 & 3 \\
+M2+A0 (Haiku) & 1 & 0 & 0 & 0 & 0 & 0 & 20 & 7 \\
+M2+A2 (Qwen) & \todo{} & & & & & & & \\
+\bottomrule
+\end{tabular}
+\end{table}
+Of the 46 labelled E7 rows (refused an answerable question), 30 name the \emph{correct} section in the
+answer text but set \texttt{abstain: true}. The model hedges, often on judgment questions whose
+excerpt lacks the operative order. That is the behaviour our \texttt{abstain\_when\_answerable} DPO pairs
+target. With M0, the E3 rows are memory questions whose turn-1 fact fell outside the 2-turn window.
+With M2, the gold document reached the prompt on every memory-dependent turn, so no E3 remains.
+
+\paragraph{Success trace (T3, correction).} User turn 1: ``My friend Bilal stole Rs.~350,000 \dots''
+$\rightarrow$ \texttt{memory\_write}: offence=theft, date=2026-09-10, party=friend Bilal. Turn 2:
+``Sorry, I need to correct that \dots I handed him the Rs.~350,000 myself \dots he spent the money on
+himself'' $\rightarrow$ offence=theft \emph{replaced} by criminal breach of trust. Turn 5 asks for the
+punishing section. \texttt{memory\_read} puts the corrected offence first, and the hint retrieves
+\texttt{PPC-405..408}, which includes gold \texttt{PPC-406}. The M0 window (turns 3--4) retrieves
+\texttt{PPC-346, PPC-87, \dots}. \todo{paste the model answer and citations from the trace}.
+
+\paragraph{Failure trace.} ``Someone hit my car with his motorbike \dots the other person is my
+neighbour'' / ``No wait, it was my cousin''. ``No wait'' is not one of our correction cues, so both
+parties stay active (E4 risk). ``Hit my car'' matches no offence rule, so the retrieval hint is empty
+(E1/E3). \todo{replace with a real failed dev trace from ERRORS.csv}.
+
+\section{Limitations and ethics}
+The bot is a course prototype, not legal advice; every answer carries the harness disclaimer. It
+knows only 7 Acts and a sample of Sindh High Court judgments. For example, it has no Code of
+Criminal Procedure, so FIR questions must be refused. Fact extraction is rule-based and only
+covers phrasings we anticipated (see the failure trace). A missed correction can leave an outdated
+fact in memory, and a lay user would not notice. Blocking ungrounded answers trades some correct
+answers for fewer confident wrong ones. Deviations (see \texttt{DEVIATIONS.md}): a development-only
+Claude backend whose runs (\texttt{G25C}) are excluded from every table; DPO runs 1 epoch; the
+memory ablation uses our own env var, not the config.
+
+\section*{Contributions}
+\begin{itemize}[leftmargin=*,nosep]
+\item \todo{Member One: what they built, ran and wrote.}
+\item \todo{Member Two: ...}
+\item \todo{Member Three: ...}
+\end{itemize}
+
+\end{document}
